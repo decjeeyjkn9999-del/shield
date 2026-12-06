@@ -18,8 +18,8 @@ COPY . .
 RUN go version
 
 # Build with cache mounts for faster rebuilds
-RUN --mount=type=cache,target=/go/pkg/mod \
-    --mount=type=cache,target=/root/.cache/go-build \
+RUN --mount=type=cache,id=s/faeca53b-f734-4993-84c0-d0355225d7cd-/go/pkg/mod,target=/go/pkg/mod \
+    --mount=type=cache,id=s/faeca53b-f734-4993-84c0-d0355225d7cd-/root/.cache/go-build,target=/root/.cache/go-build \
     if [ -z "$CI" ] ; then \
       echo "runs outside of CI"; \
       if git rev-parse --git-dir > /dev/null 2>&1; then \
